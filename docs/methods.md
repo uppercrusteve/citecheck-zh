@@ -181,8 +181,8 @@ citecheck-zh 是投稿前的**结构核对器**，不是文献管理器，也不
 ## 10. 出处与参考
 
 - GB/T 7714—2015《信息与文献 参考文献著录规则》（顺序编码制与著者-出版年制的术语背景）。
-- ISO 690:2021 *Information and documentation — Guidelines for bibliographic references and citations to information resources*。
+- ISO 690:2021 *Information and documentation — Guidelines for bibliographic references and citations to information resources*.
 - American Psychological Association. *Publication Manual of the APA*, 7th ed., 2020（著者-年份形态参考）。
-- Unicode Consortium. *Unicode Standard Annex #15: Unicode Normalization Forms*（NFKC）。
+- Unicode Consortium. *Unicode Standard Annex #15: Unicode Normalization Forms*(NFKC).
 - International DOI Foundation. *DOI Handbook*（DOI 前缀 `10.` 与注册机构号长度 4–9 位）。
 - Python Software Foundation. `difflib.SequenceMatcher` 文档；算法源自 Ratcliff, J. W. & Metzener, D. E. (1988). Pattern matching: The gestalt approach. *Dr. Dobb's Journal*, 13(7), 46.
