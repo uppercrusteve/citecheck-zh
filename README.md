@@ -23,7 +23,7 @@ citecheck-zh 只做结构核对：不判断文献质量，不联网，不调用�
 
 需要 Python 3.10+（CI 覆盖 3.11/3.12）。运行时只依赖 `rich`。
 
-Windows PowerShell：
+Windows PowerShell:
 
 ```powershell
 git clone https://github.com/uppercrusteve/citecheck-zh.git
@@ -33,7 +33,7 @@ py -3.12 -m venv .venv
 python -m pip install -e .
 ```
 
-macOS / Linux：
+macOS / Linux:
 
 ```bash
 git clone https://github.com/uppercrusteve/citecheck-zh.git
