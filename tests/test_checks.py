@@ -42,7 +42,8 @@ def test_c02_all_cited_is_quiet(run_text):
 
 def test_c03_same_doi_duplicate(run_text):
     _, findings = run_text(
-        "正文[1][2]。\n\n" + REF
+        "正文[1][2]。\n\n"
+        + REF
         + "[1] A. (2020). Alpha title here. J, 1, 1. doi:10.1000/abc\n"
         + "[2] B. (2020). Beta title here. J, 1, 2. doi:10.1000/abc\n"
     )
@@ -52,7 +53,8 @@ def test_c03_same_doi_duplicate(run_text):
 
 def test_c03_similar_titles_different_doi(run_text):
     _, findings = run_text(
-        "正文[1][2]。\n\n" + REF
+        "正文[1][2]。\n\n"
+        + REF
         + "[1] A. (2020). Soil respiration along an elevation gradient. J, 1, 1. doi:10.1000/abc\n"
         + "[2] B. (2020). Soil respiration along an elevation gradient. J, 2, 2. doi:10.1000/def\n"
     )
@@ -61,7 +63,8 @@ def test_c03_similar_titles_different_doi(run_text):
 
 def test_c03_distinct_entries_are_quiet(run_text):
     _, findings = run_text(
-        "正文[1][2]。\n\n" + REF
+        "正文[1][2]。\n\n"
+        + REF
         + "[1] A. (2020). Carbon fluxes in vineyards. J, 1, 1. doi:10.1000/abc\n"
         + "[2] B. (2021). Root turnover in orchards. J, 2, 2. doi:10.1000/def\n"
     )
@@ -95,7 +98,8 @@ def test_c04_first_appearance_order(run_text):
 
 def test_c04_in_order_is_quiet(run_text):
     _, findings = run_text(
-        "正文[1][2-3]。\n\n" + REF
+        "正文[1][2-3]。\n\n"
+        + REF
         + "[1] A. (2020). T1. J, 1, 1.\n[2] B. (2021). T2. J, 1, 2.\n[3] C. (2022). T3. J, 1, 3.\n"
     )
     assert findings == []
@@ -113,9 +117,7 @@ def test_c05_entry_with_year_is_quiet(run_text):
 
 
 def test_c06_mixed_styles(run_text):
-    _, findings = run_text(
-        "（张三，2020）与[1]。\n\n" + REF + "[1] 张三. (2020). T. J, 1, 1.\n"
-    )
+    _, findings = run_text("（张三，2020）与[1]。\n\n" + REF + "[1] 张三. (2020). T. J, 1, 1.\n")
     assert codes(findings) == ["C06"]
     assert findings[0].level == "warning"
     assert findings[0].line == 1

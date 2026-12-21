@@ -93,7 +93,7 @@ def renumber_document(text: str, path: str = "<stdin>") -> tuple[str, int, int]:
 
     heading = doc.lines[section.heading_line - 1]
     body = lines[: section.heading_line - 1]
-    tail = lines[section.end - 1:]
+    tail = lines[section.end - 1 :]
     out = body + [heading, ""] + rebuilt
     if tail:
         out.extend(tail)

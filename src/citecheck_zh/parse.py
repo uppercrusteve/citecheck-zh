@@ -26,9 +26,7 @@ _HEADING_RE = re.compile(
     rf"^(#{{1,6}})\s*({'|'.join(HEADING_WORDS)})\s*[:：]?\s*$",
     re.IGNORECASE,
 )
-_PLAIN_HEADING_RE = re.compile(
-    rf"^\s*({'|'.join(HEADING_WORDS)})\s*[:：]?\s*$", re.IGNORECASE
-)
+_PLAIN_HEADING_RE = re.compile(rf"^\s*({'|'.join(HEADING_WORDS)})\s*[:：]?\s*$", re.IGNORECASE)
 _ANY_HEADING_RE = re.compile(r"^(#{1,6})\s+\S")
 _NUMBER_MARKER_RE = re.compile(r"^\s*[\[［]\s*(\d+)\s*[\]］]\s*|^\s*(\d+)[.)、]\s+")
 _BULLET_RE = re.compile(r"^\s*[-*+]\s+")
@@ -232,7 +230,7 @@ def _extract_title(text: str, year: int | None) -> str:
     if year is not None:
         match = re.search(rf"(?<![0-9]){year}[a-z]?(?![0-9])", body)
         if match:
-            body = body[match.end():]
+            body = body[match.end() :]
     else:
         body = re.sub(r"^.*?[.。]", "", body, count=1)
     body = body.strip().lstrip(").,，。:：;； ")
@@ -268,10 +266,10 @@ def _parse_reference(line: int, block: str) -> Reference:
     marker = _NUMBER_MARKER_RE.match(text)
     if marker:
         number = int(marker.group(1) or marker.group(2))
-        text = text[marker.end():].strip()
+        text = text[marker.end() :].strip()
     bullet = _BULLET_RE.match(text)
     if bullet:
-        text = text[bullet.end():].strip()
+        text = text[bullet.end() :].strip()
     year = _extract_year(text)
     doi, bad = _scan_doi(text)
     prefix = text
@@ -409,15 +407,13 @@ def _scan_citations(
     references: list[Reference],
 ) -> list[Citation]:
     citations: list[Citation] = []
-    known = sorted(
-        {name for ref in references for name in ref.surnames}, key=len, reverse=True
-    )
+    known = sorted({name for ref in references for name in ref.surnames}, key=len, reverse=True)
 
     def trim_to_known(token: str) -> str:
         token = _clean_cn_token(token)
         for surname in known:
             if len(token) > len(surname) and normalize(token).endswith(surname):
-                return token[-len(surname):]
+                return token[-len(surname) :]
         return token
 
     in_fence = False
@@ -508,9 +504,7 @@ def parse_document(path: str, text: str) -> Document:
     section = _find_section(lines)
     references = _parse_references(lines, section) if section else []
     citations = _scan_citations(lines, section, references)
-    h1_chunks = [
-        idx + 1 for idx, line in enumerate(lines) if re.match(r"^#\s+\S", line.strip())
-    ]
+    h1_chunks = [idx + 1 for idx, line in enumerate(lines) if re.match(r"^#\s+\S", line.strip())]
     return Document(
         path=path,
         lines=lines,

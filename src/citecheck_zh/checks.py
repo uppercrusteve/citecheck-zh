@@ -48,7 +48,7 @@ def _snippet(doc: Document, line: int, column: int, width: int = 70) -> str:
     if len(text) <= width:
         return text
     start = max(0, column - 1 - width // 3)
-    chunk = text[start:start + width]
+    chunk = text[start : start + width]
     prefix = "…" if start > 0 else ""
     suffix = "…" if start + width < len(text) else ""
     return f"{prefix}{chunk}{suffix}"
@@ -135,7 +135,7 @@ def _c03_duplicates(doc: Document) -> list[Finding]:
     findings: list[Finding] = []
     refs = doc.references
     for i, left in enumerate(refs):
-        for right in refs[i + 1:]:
+        for right in refs[i + 1 :]:
             same_doi = (
                 left.doi is not None
                 and right.doi is not None

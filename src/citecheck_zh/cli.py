@@ -108,8 +108,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="citecheck",
         description=(
-            "中文稿件引文—文献表一致性检查 / "
-            "structural citation-reference consistency checker"
+            "中文稿件引文—文献表一致性检查 / structural citation-reference consistency checker"
         ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

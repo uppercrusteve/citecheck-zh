@@ -35,8 +35,7 @@ def render_table(
 ) -> None:
     findings = list(findings)
     console.print(
-        f"[bold]citecheck[/bold] v{__version__}  ->  {path}    "
-        f"style: [cyan]{style}[/cyan]",
+        f"[bold]citecheck[/bold] v{__version__}  ->  {path}    style: [cyan]{style}[/cyan]",
     )
     console.print(
         f"summary 总计: [red]{total['errors']} errors[/red] / "
